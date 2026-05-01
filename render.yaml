@@ -1,0 +1,33 @@
+services:
+  # Node.js Backend (Socket.io supported!)
+  - type: web
+    name: ai-proctored-backend
+    env: node
+    plan: free
+    region: ohio
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && node index.js
+    envVars:
+      - key: NODE_VERSION
+        value: 18.0.0
+      - key: ELEVENLABS_API_KEY
+        sync: false
+      - key: ELEVENLABS_VOICE_ID
+        sync: false
+      - key: AI_MONITORING_URL
+        fromService:
+          type: web
+          name: ai-monitoring-service
+          property: host
+
+  # Python AI Monitoring Service
+  - type: web
+    name: ai-monitoring-service
+    env: python
+    plan: free
+    region: ohio
+    buildCommand: pip install -r requirements.txt
+    startCommand: python ai-services/live_monitoring.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
