@@ -20,5 +20,8 @@ def generate_report():
     # TODO: Save report to database, attach media evidence if available
     return jsonify({'report': report, 'status': 'success'})
 
+import os
+
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=8003)
+    port = int(os.environ.get('PORT', 8003))
+    app.run(host='0.0.0.0', port=port)

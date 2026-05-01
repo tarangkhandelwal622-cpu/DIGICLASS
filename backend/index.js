@@ -34,11 +34,17 @@ const sessionsFile = path.join(dataDir, 'sessions.json');
 if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir, { recursive: true });
 
 // AI Service URLs
+const formatServiceUrl = (url) => {
+  if (!url) return '';
+  if (url.startsWith('http://') || url.startsWith('https://')) return url;
+  return `https://${url}`;
+};
+
 const AI_SERVICES = {
-  PRE_EXAM: process.env.AI_PRE_EXAM_URL || 'http://localhost:8000',
-  MONITORING: process.env.AI_MONITORING_URL || 'http://localhost:8001',
-  FLAGGING: process.env.AI_FLAGGING_URL || 'http://localhost:8002',
-  AUDIT: process.env.AI_AUDIT_URL || 'http://localhost:8003'
+  PRE_EXAM: formatServiceUrl(process.env.AI_PRE_EXAM_URL) || 'http://localhost:8000',
+  MONITORING: formatServiceUrl(process.env.AI_MONITORING_URL) || 'http://localhost:8001',
+  FLAGGING: formatServiceUrl(process.env.AI_FLAGGING_URL) || 'http://localhost:8002',
+  AUDIT: formatServiceUrl(process.env.AI_AUDIT_URL) || 'http://localhost:8003'
 };
 
 // ElevenLabs Text-to-Speech (server-side so API key stays private)

@@ -14,10 +14,25 @@ services:
         sync: false
       - key: ELEVENLABS_VOICE_ID
         sync: false
+      - key: AI_PRE_EXAM_URL
+        fromService:
+          type: web
+          name: ai-pre-exam-service
+          property: host
       - key: AI_MONITORING_URL
         fromService:
           type: web
           name: ai-monitoring-service
+          property: host
+      - key: AI_FLAGGING_URL
+        fromService:
+          type: web
+          name: ai-flagging-service
+          property: host
+      - key: AI_AUDIT_URL
+        fromService:
+          type: web
+          name: ai-audit-service
           property: host
 
   # Python AI Monitoring Service
@@ -28,6 +43,42 @@ services:
     region: ohio
     buildCommand: pip install -r requirements.txt
     startCommand: python ai-services/live_monitoring.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+
+  # Python Pre-Exam Verification Service
+  - type: web
+    name: ai-pre-exam-service
+    env: python
+    plan: free
+    region: ohio
+    buildCommand: pip install -r requirements.txt
+    startCommand: python ai-services/pre_exam_verification.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+
+  # Python Intelligent Flagging Service
+  - type: web
+    name: ai-flagging-service
+    env: python
+    plan: free
+    region: ohio
+    buildCommand: pip install -r requirements.txt
+    startCommand: python ai-services/intelligent_flagging.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+
+  # Python Post-Exam Audit Service
+  - type: web
+    name: ai-audit-service
+    env: python
+    plan: free
+    region: ohio
+    buildCommand: pip install -r requirements.txt
+    startCommand: python ai-services/post_exam_audit.py
     envVars:
       - key: PYTHON_VERSION
         value: 3.11.0

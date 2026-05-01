@@ -1,0 +1,19 @@
+{
+  "type": "web_service",
+  "name": "ai-monitoring-service",
+  "ownerId": "tea-d5q8frkoud1c73e0ktfg",
+  "repo": "https://github.com/tarangkhandelwal622-cpu/DIGICLASS.git",
+  "branch": "master",
+  "webServiceDetails": {
+    "env": "python",
+    "plan": "free",
+    "buildCommand": "pip install -r requirements.txt",
+    "startCommand": "python ai-services/live_monitoring.py"
+  },
+  "envVars": [
+    {
+      "key": "PYTHON_VERSION",
+      "value": "3.11.0"
+    }
+  ]
+}
